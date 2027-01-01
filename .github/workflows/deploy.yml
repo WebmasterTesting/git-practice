@@ -1,0 +1,40 @@
+name: WordPress cPanel Deployment
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Rajib Branch
+        uses: actions/checkout@v6
+        with:
+          ref: rajib
+          persist-credentials: false
+
+      - name: Deploy WordPress to cPanel
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_RAJIB_USER }}
+          password: ${{ secrets.FTP_RAJIB_PASSWORD }}
+          protocol: ftps
+          security: strict
+          local-dir: ./
+          server-dir: ./
+          dry-run: true
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            **/wp-config.php
+            **/.env*
+            **/.htaccess
+            wp-content/uploads/**
+            wp-content/cache/**
+            **/*.sql
